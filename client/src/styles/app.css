@@ -1,0 +1,92 @@
+/* Shared cross-page primitives used by Dashboard, Resources, Bookings, etc. */
+
+.stat-card {
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.stat-icon {
+  font-size: 22px;
+  border-radius: 10px;
+  padding: 8px;
+}
+
+.stat-icon-blue {
+  color: #2563eb;
+  background: #eaf1ff;
+}
+
+.stat-icon-purple {
+  color: #6366f1;
+  background: #eeedfd;
+}
+
+.stat-icon-amber {
+  color: #d97706;
+  background: #fef3e2;
+}
+
+.stat-icon-green {
+  color: #16a34a;
+  background: #e8f8ee;
+}
+
+.activity-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.booking-resource-hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: -8px 0 16px;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.busy-slots {
+  margin: -8px 0 16px;
+}
+
+.busy-slots-label {
+  display: block;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  margin-bottom: 6px;
+}
+
+.conflict-panel {
+  margin-bottom: 8px;
+}
+
+.conflict-suggestion-row {
+  margin-bottom: 12px;
+}
+
+.conflict-suggestion-label {
+  display: block;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  margin-bottom: 6px;
+}
+
+.conflict-alt-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.conflict-alt-tag {
+  cursor: pointer;
+}
+
+.conflict-alt-tag:hover {
+  opacity: 0.8;
+}

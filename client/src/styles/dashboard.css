@@ -1,0 +1,9 @@
+.dashboard-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.recent-activity-card .ant-list-item {
+  padding: 12px 4px;
+}

@@ -1,0 +1,84 @@
+.analytics-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.analytics-row {
+  margin-top: 0;
+}
+
+.analytics-card {
+  min-height: 280px;
+}
+
+.utilization-row {
+  margin-bottom: 16px;
+}
+
+.utilization-row:last-child {
+  margin-bottom: 0;
+}
+
+.utilization-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+  gap: 8px;
+}
+
+.utilization-meta {
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.status-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.status-breakdown-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.status-breakdown-item:last-child {
+  border-bottom: none;
+}
+
+.trend-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 180px;
+  padding-top: 12px;
+}
+
+.trend-bar-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+}
+
+.trend-bar {
+  width: 100%;
+  max-width: 20px;
+  background: linear-gradient(180deg, #6366f1, #2d2a6e);
+  border-radius: 4px 4px 0 0;
+  transition: height 0.2s;
+}
+
+.trend-label {
+  font-size: 9px;
+  margin-top: 6px;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}

@@ -1,0 +1,11 @@
+.directory-page {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.directory-name-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}

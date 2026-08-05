@@ -11,6 +11,13 @@
 
 .calendar-badges li {
   line-height: 1.6;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calendar-badges .ant-badge-status-text {
+  font-size: 11px;
 }
 
 .calendar-day-card {

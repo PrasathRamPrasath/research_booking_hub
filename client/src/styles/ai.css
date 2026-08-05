@@ -57,6 +57,10 @@
   border-color: var(--color-primary);
 }
 
+.ai-message-user .ai-message-bubble .ant-typography {
+  color: #fff;
+}
+
 .ai-suggestions {
   margin-top: 12px;
   display: flex;

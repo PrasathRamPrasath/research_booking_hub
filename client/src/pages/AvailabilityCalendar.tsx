@@ -81,10 +81,11 @@ const AvailabilityCalendar = () => {
                 value={selectedDate}
                 onSelect={setSelectedDate}
                 onPanelChange={setPanelDate}
+                locale={{ lang: { fieldDateFormat: 'MMMM D, YYYY' } }}
                 cellRender={(current, info) => {
-                  if (info.type !== 'date') return info.originNode;
+                  if (info.type !== 'date') return null;
                   const dayEntries = bookingsForDate(current);
-                  if (dayEntries.length === 0) return info.originNode;
+                  if (dayEntries.length === 0) return null;
                   return (
                     <ul className="calendar-badges">
                       {dayEntries.slice(0, 3).map((entry) => (

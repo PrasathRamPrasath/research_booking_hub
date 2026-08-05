@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Row, Col, Select, Calendar, Badge, Card, List, Typography, Empty, Spin } from 'antd';
 import type { Dayjs } from 'dayjs';
 import dayjs from 'dayjs';
 import api from '../utils/api';
+import { getSocket } from '../utils/socket';
 import type { Resource } from '../types';
 import { formatResourceType } from '../utils/format';
 import '../styles/calendar.css';
@@ -36,21 +37,38 @@ const AvailabilityCalendar = () => {
     loadResources();
   }, []);
 
+  const loadSchedule = useCallback(async () => {
+    if (!resourceId) return;
+    setLoading(true);
+    try {
+      const { data } = await api.get<ScheduleEntry[]>('/bookings/schedule', {
+        params: { resource: resourceId, month: panelDate.format('YYYY-MM') },
+      });
+      setSchedule(data);
+    } finally {
+      setLoading(false);
+    }
+  }, [resourceId, panelDate]);
+
   useEffect(() => {
-    const loadSchedule = async () => {
-      if (!resourceId) return;
-      setLoading(true);
-      try {
-        const { data } = await api.get<ScheduleEntry[]>('/bookings/schedule', {
-          params: { resource: resourceId, month: panelDate.format('YYYY-MM') },
-        });
-        setSchedule(data);
-      } finally {
-        setLoading(false);
+    loadSchedule();
+  }, [loadSchedule]);
+
+  useEffect(() => {
+    const socket = getSocket();
+    if (!socket) return;
+
+    const handleBookingUpdate = (payload: { resourceId: string }) => {
+      if (payload.resourceId === resourceId) {
+        loadSchedule();
       }
     };
-    loadSchedule();
-  }, [resourceId, panelDate]);
+
+    socket.on('booking:updated', handleBookingUpdate);
+    return () => {
+      socket.off('booking:updated', handleBookingUpdate);
+    };
+  }, [resourceId, loadSchedule]);
 
   const bookingsForDate = (date: Dayjs) =>
     schedule.filter((entry) => dayjs(entry.date).isSame(date, 'day'));

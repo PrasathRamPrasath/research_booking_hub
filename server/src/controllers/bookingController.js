@@ -1,6 +1,19 @@
 import Booking from '../models/Booking.js';
 import Resource from '../models/Resource.js';
 import { notifyUser, notifyAdmins, broadcastToAdmins } from '../utils/notificationService.js';
+import { emitToAll } from '../config/socket.js';
+
+const broadcastBookingUpdate = (booking, action) => {
+  emitToAll('booking:updated', {
+    resourceId: String(booking.resource?._id || booking.resource),
+    bookingId: String(booking._id),
+    date: booking.date,
+    startTime: booking.startTime,
+    endTime: booking.endTime,
+    status: booking.status,
+    action,
+  });
+};
 
 const BUSINESS_START = 8 * 60;
 const BUSINESS_END = 20 * 60;
@@ -172,6 +185,7 @@ const createBooking = async (req, res) => {
       booking._id
     );
     broadcastToAdmins('booking:new', populated);
+    broadcastBookingUpdate(populated, 'created');
 
     res.status(201).json(populated);
   } catch (error) {
@@ -338,6 +352,7 @@ const approveBooking = async (req, res) => {
     await booking.save();
 
     await notifyUser(booking.user, 'Your booking request has been approved.', 'booking_approved', booking._id);
+    broadcastBookingUpdate(booking, 'approved');
 
     res.json(booking);
   } catch (error) {
@@ -369,6 +384,7 @@ const rejectBooking = async (req, res) => {
       'booking_rejected',
       booking._id
     );
+    broadcastBookingUpdate(booking, 'rejected');
 
     res.json(booking);
   } catch (error) {
@@ -398,6 +414,7 @@ const cancelBooking = async (req, res) => {
     if (String(booking.user) !== String(req.user._id)) {
       await notifyUser(booking.user, 'Your booking was cancelled by an administrator.', 'booking_cancelled', booking._id);
     }
+    broadcastBookingUpdate(booking, 'cancelled');
 
     res.json(booking);
   } catch (error) {

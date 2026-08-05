@@ -54,4 +54,9 @@ const emitToAdmins = (event, payload) => {
   io.to('admins').emit(event, payload);
 };
 
-export { initSocket, getIO, emitToUser, emitToAdmins };
+const emitToAll = (event, payload) => {
+  if (!io) return;
+  io.emit(event, payload);
+};
+
+export { initSocket, getIO, emitToUser, emitToAdmins, emitToAll };
